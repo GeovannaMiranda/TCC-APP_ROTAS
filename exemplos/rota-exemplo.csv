@@ -1,0 +1,8 @@
+Sequência;Endereço;Número;Bairro;Cidade;CEP;Latitude;Longitude;Pedido;Destinatário;Telefone
+1;Rua A;10;Lindéia;Contagem;32000-000;-19,9601;-44,0601;P1;Ana;(31) 98888-1111
+2;Rua B;20;Lindéia;Contagem;32000-000;-19,9502;-44,0702;P2;Bruno;
+2;Rua B;20;Lindéia;Contagem;32000-000;-19,9502;-44,0702;P3;Bruno;
+3;Rua C;30;Lindéia;Contagem;32000-000;-19,9605;-44,0605;P4;Carla;31977776666
+4;Rua D;40;Lindéia;Contagem;32000-000;-19,9500;-44,0700;P5;Davi;
+5;Rua E;50;Lindéia;Contagem;32000-000;-19,9550;-44,0650;P6;Eva;
+6;Rua F;;Lindéia;Contagem;;;;P7;Sem coord;

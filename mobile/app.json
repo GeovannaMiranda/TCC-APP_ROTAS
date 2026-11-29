@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Routes",
+    "slug": "routes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "br.pucminas.routes",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"],
+      "config": {
+        "googleMaps": {
+          "apiKey": "SUA_CHAVE_GOOGLE_MAPS (só necessária em build próprio; no Expo Go não é usada)"
+        }
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "br.pucminas.routes",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "O Routes usa sua localização para ordenar as paradas a partir de onde você está."
+      }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O Routes usa sua localização para ordenar as paradas a partir de onde você está."
+        }
+      ]
+    ]
+  }
+}
