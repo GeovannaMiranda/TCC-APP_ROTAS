@@ -3,10 +3,18 @@ import type { ParsedRow } from './RouteFileParser';
 
 export interface StopDraft {
   sequence: number;
+  /** true quando o número da parada veio do arquivo (ordem do hub conhecida). */
+  numbered: boolean;
   base: ParsedRow;
   orderCodes: string[];
 }
 
+/**
+ * Agrupa as ordens que pertencem à mesma parada (RF02).
+ * Com número de parada, a parada é a informada pelo hub; linhas sem número
+ * (ex.: "-" na exportação) são agrupadas por coordenadas + endereço e
+ * numeradas depois da maior parada do arquivo.
+ */
 export class StopGrouper {
   group(rows: ParsedRow[]): StopDraft[] {
     const groups = new Map<string, StopDraft>();
@@ -20,7 +28,12 @@ export class StopGrouper {
         existing.orderCodes.push(code);
         return;
       }
-      groups.set(key, { sequence: row.sequence ?? nextUnnumbered++, base: row, orderCodes: [code] });
+      groups.set(key, {
+        sequence: row.sequence ?? nextUnnumbered++,
+        numbered: row.sequence !== undefined,
+        base: row,
+        orderCodes: [code],
+      });
     });
 
     return [...groups.values()].sort((a, b) => a.sequence - b.sequence);
